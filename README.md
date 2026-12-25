@@ -2,6 +2,8 @@
 
 Laravel 13 API for the Zing study companion app. Project rules and status: `START.md`, `CLAUDE.md` and `z-context-docs/`.
 
+API conventions: `docs/api.md`.
+
 ## Requirements
 
 - PHP 8.4.1 or later, with `pdo_pgsql` (and `pdo_sqlite` for tests)
