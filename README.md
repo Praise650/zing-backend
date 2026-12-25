@@ -34,6 +34,8 @@ API conventions: `docs/api.md`.
    php artisan serve
    ```
 
+Emails go to `storage/logs/laravel.log` locally (`MAIL_MAILER=log`). Emailed links use `APP_URL`. Expired tokens are cleared by the scheduler (`php artisan schedule:work` locally, cron in production).
+
 ## Checks
 
 ```sh
