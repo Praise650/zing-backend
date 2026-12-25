@@ -1,0 +1,41 @@
+# Zing Backend
+
+Laravel 13 API for the Zing study companion app. Project rules and status: `START.md`, `CLAUDE.md` and `z-context-docs/`.
+
+## Requirements
+
+- PHP 8.4.1 or later, with `pdo_pgsql` (and `pdo_sqlite` for tests)
+- Composer 2
+- PostgreSQL
+
+## Setup
+
+1. Create the database role and database (once):
+
+   ```sh
+   sudo -u postgres createuser --pwprompt zing
+   sudo -u postgres createdb --owner=zing zing
+   ```
+
+2. Install and configure:
+
+   ```sh
+   composer install
+   cp .env.example .env        # skip if .env already exists
+   php artisan key:generate    # only for a new .env
+   ```
+
+3. Set `DB_PASSWORD` in `.env`, then migrate and run:
+
+   ```sh
+   php artisan migrate
+   php artisan serve
+   ```
+
+## Checks
+
+```sh
+composer test                # Pest (in-memory SQLite)
+vendor/bin/pint --test       # code style
+composer audit               # dependency advisories
+```
