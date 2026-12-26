@@ -13,14 +13,22 @@ class StoreGenerationRequest extends FormRequest
             'idempotency_key' => ['required', 'string', 'min:8', 'max:100'],
             'type' => ['required', Rule::in(['pdf', 'note', 'scan', 'pastedText'])],
             'file_name' => ['required', 'string', 'max:255'],
-            'text' => ['required', 'string', 'max:'.config('ai.max_characters')],
+            // Exactly one of the two.
+            'text' => ['required_without:file', 'prohibits:file', 'string', 'max:'.config('ai.max_characters')],
+            'file' => ['file', 'max:'.config('ai.files.max_kilobytes')],
         ];
     }
 
     public function messages(): array
     {
+        $tooLarge = 'This file is too large. The limit is '.(config('ai.files.max_kilobytes') / 1024).' MB.';
+
         return [
-            'text.required' => 'There is no text to generate from. Please import the material again.',
+            'text.required_without' => 'There is nothing to generate from. Please import the material again.',
+            'text.prohibits' => 'Send either text or a file, not both.',
+            'file.max' => $tooLarge,
+            // PHP refused the upload, almost always for its size.
+            'file.uploaded' => $tooLarge,
             'text.max' => 'This material is too long. The limit is '.number_format(config('ai.max_characters')).' characters.',
         ];
     }

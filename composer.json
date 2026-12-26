@@ -7,6 +7,10 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4.1",
+        "ext-exif": "*",
+        "ext-gd": "*",
+        "ext-xmlreader": "*",
+        "ext-zip": "*",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0"

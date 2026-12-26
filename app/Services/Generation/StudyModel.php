@@ -10,7 +10,7 @@ interface StudyModel
     public function configured(): bool;
 
     /**
-     * @param  list<array{role: string, content: string}>  $messages
+     * @param  list<array{role: string, content: string|array}>  $messages
      * @param  array<string, mixed>  $schema  JSON schema the reply must follow
      *
      * @throws GenerationFailed

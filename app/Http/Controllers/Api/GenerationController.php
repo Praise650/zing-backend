@@ -19,6 +19,7 @@ class GenerationController extends Controller
             $request->user(),
             $request->validated('idempotency_key'),
             $request->safe()->only(['type', 'file_name', 'text']),
+            $request->file('file'),
         );
 
         return (new GenerationResource($generation->refresh()))->response()

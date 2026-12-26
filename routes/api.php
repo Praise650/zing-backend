@@ -22,7 +22,7 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('generations', [GenerationController::class, 'store'])->middleware('verified.api');
+    Route::post('generations', [GenerationController::class, 'store'])->middleware(['verified.api', 'throttle:generate']);
     Route::get('generations/{id}', [GenerationController::class, 'show'])->whereUuid('id');
 
     Route::get('me', [MeController::class, 'show']);

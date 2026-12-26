@@ -42,7 +42,7 @@ class GenerateStudySet implements ShouldQueue
 
         try {
             $reply = $model->complete(
-                $prompt->messages($generation->input['file_name'], $generation->input['text']),
+                $prompt->messages($generation->input),
                 $prompt->schema(),
             );
 

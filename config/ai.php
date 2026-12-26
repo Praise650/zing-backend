@@ -18,6 +18,18 @@ return [
     ],
 
     'max_characters' => 150_000,           // D8
+
+    // Uploads. public/.user.ini and the web server must allow the same size.
+    'files' => [
+        'max_kilobytes' => 20 * 1024,
+        'max_pdf_pages' => 300,
+        'max_scanned_pages' => 10,
+        'max_docx_xml_bytes' => 10 * 1024 * 1024,
+        'max_image_pixels' => 50_000_000,
+        'image_edge' => 2000,
+        // For the spend reservation only. An estimate, not yet measured.
+        'tokens_per_image' => 4000,
+    ],
     'daily_user_limit' => 10,              // D8, per UTC day
     'daily_spend_cap_usd' => (float) env('AI_DAILY_SPEND_CAP_USD', 5), // D18
     'keep_after_fetch_minutes' => 60,      // D19

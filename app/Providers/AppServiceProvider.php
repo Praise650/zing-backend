@@ -39,6 +39,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by('ip:'.$request->ip()),
         ]);
 
+        // Uploads are read during the request, which takes real work.
+        RateLimiter::for('generate', fn (Request $request) => Limit::perMinute(10)
+            ->by($request->user()->getAuthIdentifier()));
+
         // Signed-in actions that check a password or send mail.
         RateLimiter::for('account', fn (Request $request) => Limit::perMinute(5)
             ->by($request->user()->getAuthIdentifier()));

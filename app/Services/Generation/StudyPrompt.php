@@ -4,8 +4,11 @@ namespace App\Services\Generation;
 
 class StudyPrompt
 {
-    /** @return list<array{role: string, content: string}> */
-    public function messages(string $fileName, string $text): array
+    /**
+     * @param  array{file_name: string, text?: string, images?: list<string>}  $input
+     * @return list<array{role: string, content: string|array}>
+     */
+    public function messages(array $input): array
     {
         $system = <<<'PROMPT'
             You turn a student's study material into a study set.
@@ -20,11 +23,24 @@ class StudyPrompt
             - questions: up to 10 multiple-choice questions with 4 distinct options and one correct answer.
               correctOptionIndex counts from 0. Vary its position.
             Produce fewer items rather than padding when the material is short.
+            If you cannot read any study material, return an empty summaryText.
             PROMPT;
+
+        $header = "File name: {$input['file_name']}\n\n";
+
+        $content = isset($input['images'])
+            ? [
+                ['type' => 'text', 'text' => $header.'The material is in these page images, in order.'],
+                ...array_map(fn (string $image) => [
+                    'type' => 'image_url',
+                    'image_url' => ['url' => "data:image/jpeg;base64,{$image}"],
+                ], $input['images']),
+            ]
+            : $header."Material:\n{$input['text']}";
 
         return [
             ['role' => 'system', 'content' => $system],
-            ['role' => 'user', 'content' => "File name: {$fileName}\n\nMaterial:\n{$text}"],
+            ['role' => 'user', 'content' => $content],
         ];
     }
 
