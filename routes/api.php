@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\GenerationController;
 use App\Http\Controllers\Api\MeController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,9 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('generations', [GenerationController::class, 'store'])->middleware(['verified.api', 'throttle:generate']);
+    Route::get('generations/{id}', [GenerationController::class, 'show'])->whereUuid('id');
+
     Route::get('me', [MeController::class, 'show']);
     Route::patch('me', [MeController::class, 'update'])->middleware('throttle:account');
     Route::delete('me', [MeController::class, 'destroy'])->middleware('throttle:account');
