@@ -45,6 +45,14 @@ class ApiErrorRenderer
             ], $e->status);
         }
 
+        if ($e instanceof ApiException) {
+            return response()->json(
+                ['message' => $e->getMessage(), 'code' => $e->errorCode],
+                $e->getStatusCode(),
+                $e->getHeaders(),
+            );
+        }
+
         [$status, $headers] = match (true) {
             $e instanceof AuthenticationException => [401, []],
             $e instanceof HttpExceptionInterface => [$e->getStatusCode(), $e->getHeaders()],

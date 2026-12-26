@@ -36,6 +36,16 @@ API conventions: `docs/api.md`.
 
 Emails go to `storage/logs/laravel.log` locally (`MAIL_MAILER=log`). Emailed links use `APP_URL`. Expired tokens are cleared by the scheduler (`php artisan schedule:work` locally, cron in production).
 
+## AI generation
+
+Set `HF_TOKEN` in `.env` (a Hugging Face token allowed to call Inference Providers). Generation also needs a queue worker:
+
+```sh
+php artisan queue:work
+```
+
+Restart the worker after changing code or `.env`. The model, provider, prices and limits are in `config/ai.php`; change prices together with the model or provider.
+
 ## Checks
 
 ```sh

@@ -12,6 +12,7 @@ Artisan::command('inspire', function () {
 
 Schedule::command('sanctum:prune-expired --hours=24')->daily();
 Schedule::command('auth:clear-resets')->daily();
+
 // D19: drop delivered or expired content, and close runs that never finished.
 Artisan::command('generations:purge', function () {
     Generation::where('expires_at', '<=', now())->where(fn ($query) => $query

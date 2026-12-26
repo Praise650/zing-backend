@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Generation;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -34,6 +35,14 @@ class AccountService
         DB::transaction(function () use ($user) {
             $this->revokeAccess($user);
             Password::deleteToken($user);
+            // Usage figures stay, with no content and no link to the person.
+            Generation::where('user_id', $user->getKey())->update([
+                'user_id' => null,
+                'idempotency_key' => null,
+                'input_hash' => null,
+                'input' => null,
+                'result' => null,
+            ]);
             $user->delete();
         });
     }

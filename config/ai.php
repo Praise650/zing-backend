@@ -3,7 +3,7 @@
 return [
     'huggingface' => [
         'token' => env('HF_TOKEN'),
-        'url' => 'https://router.huggingface.co/v1/chat/completions',
+        'url' => env('AI_URL', 'https://router.huggingface.co/v1/chat/completions'),
         // D17. The provider is pinned so price and data handling do not change under us.
         'model' => env('AI_MODEL', 'deepseek-ai/DeepSeek-V4.1-Flash'),
         'provider' => env('AI_PROVIDER', 'deepinfra'),
